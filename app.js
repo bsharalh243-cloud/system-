@@ -140,7 +140,7 @@ function renderEmployees() {
         </div>
       </div>
       <div class="table-wrap"><table>
-        <thead><tr><th>الاسم</th><th>رقم الهوية</th><th>الوظيفة</th><th>القسم</th><th>الوردية</th><th>الحالة</th><th>تاريخ التعيين</th><th>إجراءات</th></tr></thead>
+        <thead><tr><th>الاسم</th><th>رقم الهوية</th><th>الوظيفة</th><th>المهارات</th><th>القسم</th><th>الوردية</th><th>الحالة</th><th>تاريخ التعيين</th><th>إجراءات</th></tr></thead>
         <tbody id="employee-table"></tbody>
       </table></div>
     </section>`;
@@ -158,13 +158,13 @@ function refreshEmployeeTable() {
   );
   $("#employee-table").innerHTML = employees.map(e => `<tr>
     <td><strong>${escapeHtml(e.name)}</strong><br><small>${escapeHtml(e.phone || "—")}</small></td>
-    <td>${escapeHtml(e.nationalId)}</td><td>${escapeHtml(e.jobTitle)}</td><td>${escapeHtml(e.department)}</td>
+    <td>${escapeHtml(e.nationalId)}</td><td>${escapeHtml(e.jobTitle)}</td><td>${escapeHtml(e.skills || "—")}</td><td>${escapeHtml(e.department)}</td>
     <td>${escapeHtml(e.shift)}</td><td>${statusBadge(e.status)}</td><td>${formatDate(e.hireDate)}</td>
     <td><div class="actions">
       <button class="icon-btn" title="تعديل" data-edit-employee="${e.id}">✎</button>
       <button class="icon-btn" title="حذف" data-delete-employee="${e.id}">🗑</button>
     </div></td>
-  </tr>`).join("") || emptyRow(8, "لا يوجد عاملون مطابقون للبحث");
+  </tr>`).join("") || emptyRow(9, "لا يوجد عاملون مطابقون للبحث");
 }
 
 function renderAttendance() {
@@ -295,7 +295,7 @@ function openEmployeeDialog(employee = null) {
   $("#employee-dialog-title").textContent = employee ? "تعديل بيانات عامل" : "إضافة عامل";
   form.elements.id.value = employee?.id || "";
   if (employee) {
-    for (const key of ["name","nationalId","phone","jobTitle","department","shift","status","hireDate"]) {
+    for (const key of ["name","nationalId","phone","jobTitle","skills","department","shift","status","hireDate"]) {
       form.elements[key].value = employee[key] || "";
     }
   } else {
@@ -343,8 +343,8 @@ function exportMovements(date) {
   downloadCsv(`حركات-${date}.csv`, ["الاسم","الوردية","الحركة","التاريخ","الوقت","ملاحظة"], rows);
 }
 function exportEmployees() {
-  const rows = data.employees.map(e => [e.name,e.nationalId,e.phone || "",e.jobTitle,e.department,e.shift,e.status,e.hireDate]);
-  downloadCsv("العاملون.csv", ["الاسم","رقم الهوية","الهاتف","المسمى الوظيفي","القسم","الوردية","الحالة","تاريخ التعيين"], rows);
+  const rows = data.employees.map(e => [e.name,e.nationalId,e.phone || "",e.jobTitle,e.skills || "",e.department,e.shift,e.status,e.hireDate]);
+  downloadCsv("العاملون.csv", ["الاسم","رقم الهوية","الهاتف","المسمى الوظيفي","المهارات","القسم","الوردية","الحالة","تاريخ التعيين"], rows);
 }
 function downloadBackup() {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -433,6 +433,7 @@ $("#employee-form").addEventListener("submit", event => {
     nationalId: values.nationalId.trim(),
     phone: values.phone.trim(),
     jobTitle: values.jobTitle.trim(),
+    skills: values.skills.trim(),
     department: values.department,
     shift: values.shift,
     status: values.status,
