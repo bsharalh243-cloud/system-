@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12372a">
+  <title>نظام شؤون العاملين - المعمل</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">معمل</div>
+      <div>
+        <strong>شؤون العاملين</strong>
+        <span>نظام المعمل</span>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> لوحة المتابعة</button>
+      <button class="nav-item" data-view="employees"><span>♙</span> العاملون</button>
+      <button class="nav-item" data-view="attendance"><span>✓</span> الحضور والغياب</button>
+      <button class="nav-item" data-view="movements"><span>⇄</span> الدخول والخروج</button>
+      <button class="nav-item" data-view="reports"><span>▤</span> التقارير</button>
+    </nav>
+    <button class="nav-item backup-link" data-view="backup"><span>⚙</span> النسخ والبيانات</button>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p id="current-date"></p>
+        <h1 id="page-title">لوحة المتابعة</h1>
+      </div>
+      <button class="primary" id="quick-action">+ تسجيل دخول/خروج</button>
+    </header>
+    <section id="app" class="content"></section>
+  </main>
+
+  <dialog id="employee-dialog">
+    <form id="employee-form" method="dialog">
+      <div class="dialog-header">
+        <h2 id="employee-dialog-title">إضافة عامل</h2>
+        <button type="button" class="icon-btn" data-close-dialog>×</button>
+      </div>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label>الاسم الكامل<input name="name" required></label>
+        <label>رقم الهوية<input name="nationalId" required></label>
+        <label>رقم الهاتف<input name="phone" inputmode="tel"></label>
+        <label>المسمى الوظيفي<input name="jobTitle" required></label>
+        <label>القسم
+          <select name="department" required>
+            <option value="الإنتاج">الإنتاج</option>
+            <option value="الصيانة">الصيانة</option>
+            <option value="الجودة">الجودة</option>
+            <option value="المختبر">المختبر</option>
+            <option value="الأمن">الأمن</option>
+            <option value="الإدارة">الإدارة</option>
+          </select>
+        </label>
+        <label>الوردية
+          <select name="shift" required>
+            <option value="نهاري">نهاري</option>
+            <option value="ليلي">ليلي</option>
+          </select>
+        </label>
+        <label>حالة العامل
+          <select name="status" required>
+            <option value="نشط">نشط</option>
+            <option value="إجازة">إجازة</option>
+            <option value="متوقف">متوقف عن العمل</option>
+          </select>
+        </label>
+        <label>تاريخ التعيين<input name="hireDate" type="date" required></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" data-close-dialog>إلغاء</button>
+        <button type="submit" class="primary">حفظ العامل</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="movement-dialog">
+    <form id="movement-form" method="dialog">
+      <div class="dialog-header">
+        <h2>تسجيل دخول أو خروج</h2>
+        <button type="button" class="icon-btn" data-close-movement>×</button>
+      </div>
+      <div class="form-grid">
+        <label>العامل
+          <select name="employeeId" id="movement-employee" required></select>
+        </label>
+        <label>التاريخ<input name="date" id="movement-date" type="date" required></label>
+        <label>الوقت<input name="time" id="movement-time" type="time" required></label>
+        <label>الوجهة
+          <select name="direction" required>
+            <option value="دخول">دخول إلى المعمل</option>
+            <option value="خروج">خروج من المعمل</option>
+          </select>
+        </label>
+        <label class="wide">ملاحظة<input name="note"></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" data-close-movement>إلغاء</button>
+        <button type="submit" class="primary">تسجيل الحركة</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
